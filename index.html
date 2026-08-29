@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullahi Sheikh — Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Inter Font family for modern premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-dot"></span>
+                Abdullahi Sheikh
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home / Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <span class="badge-accent">Available for Opportunities</span>
+                    <h1 class="hero-title">
+                        Abdullahi Sheikh
+                    </h1>
+                    <p class="hero-subtitle">
+                        IT Student <span class="divider">•</span> Web Developer <span class="divider">•</span> AI & Technology Enthusiast
+                    </p>
+                    <p class="hero-description">
+                        Building modern, user-centric digital experiences with a focus on web technologies, artificial intelligence integration, and creative problem solving. Currently in my 4th year of IT studies, developing high-impact projects.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#projects" class="btn btn-primary">
+                            View My Projects
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                    </div>
+                </div>
+                
+                <div class="hero-image-wrapper reveal">
+                    <div class="image-deco-bg"></div>
+                    <div class="image-card">
+                        <!-- Graceful visual gradient behind the image so even a 1x1 placeholder looks beautiful -->
+                        <div class="placeholder-gradient">
+                            <span class="placeholder-text">AS</span>
+                        </div>
+                <img src="assets/BOSS3.jpg" alt="Abdullahi Sheikh Profile" class="hero-img">                    </div>
+                    <!-- Decorative design accents from Stitch -->
+                    <div class="deco-dot deco-dot-1"></div>
+                    <div class="deco-dot deco-dot-2"></div>
+                    <div class="deco-card">
+                        <div class="deco-icon">💡</div>
+                        <div>
+                            <div class="deco-title">Welcome</div>
+                            <div class="deco-sub"> To my portfalio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">My journey, skills, and professional focus</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-image-wrapper reveal">
+                        <div class="image-deco-border"></div>
+                        <div class="about-image-card">
+                            <div class="placeholder-gradient gradient-alt">
+                                <span class="placeholder-text">IT Student</span>
+                            </div>
+                            <img src="assets/about.jpg" alt="About Abdullahi Sheikh" class="about-img">
+                        </div>
+                        <div class="deco-badge">
+                            <span class="deco-number">4th</span>
+                            <span class="deco-label">Year IT Student</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content reveal">
+                        <h3 class="about-subtitle">Who I Am</h3>
+                        <p class="about-text">
+                            I am a dedicated 4th-year Information Technology student driven by a passion for technology, software development, and leadership. I enjoy bridging the gap between design and functionality to create websites that are both visually appealing and technically robust.
+                        </p>
+                        <p class="about-text">
+                            Beyond writing code, I actively cultivate key professional qualities including public speaking, team management, and strategic thinking. I believe that powerful technical skills combined with clear communication are key to executing successful collaborative projects.
+                        </p>
+                        
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                                </div>
+                                <h4>Education</h4>
+                                <p>B.S. in Information Technology (4th Year)</p>
+                            </div>
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </div>
+                                <h4>Focus</h4>
+                                <p>Web Dev, AI Tools & Modern Frameworks</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">Some of the digital projects I have built and developed</p>
+                </div>
+                
+              <div class="projects-grid">
+
+
+    <!-- PROJECT 3: MUNIZA -->
+    <article class="project-card reveal">
+        <div class="project-image-container">
+            <img
+                src="assets/projects/muniza.jpg"
+                alt="Muniza Restaurant Website Preview"
+                class="project-img"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="project-info">
+            <h3 class="project-title">Muniza Restaurant</h3>
+
+            <p class="project-desc">
+                A modern restaurant website featuring food menus,
+                restaurant information, chef recommendations, and reservations.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">Interactive UI</span>
+            </div>
+
+            <div class="project-links">
+                <a
+                    href="https://munizarestuarent.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                >
+                    View Project
+                </a>
+            </div>
+        </div>
+    </article>
+           
+
+    <!-- PROJECT 1: SKILLBRIDGE -->
+    <article class="project-card reveal">
+        <div class="project-image-container">
+            <img
+                src="assets/projects/skillbridge.jpg"
+                alt="SkillBridge Somalia Website Preview"
+                class="project-img"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="project-info">
+            <h3 class="project-title">SkillBridge Somalia</h3>
+
+            <p class="project-desc">
+                A modern educational platform designed to connect students
+                with courses, skills, instructors, and learning opportunities.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">UI/UX</span>
+            </div>
+
+            <div class="project-links">
+                <a
+                    href="https://skillbridgesom.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                >
+                    View Project
+                </a>
+            </div>
+        </div>
+    </article>
+
+
+    <!-- PROJECT 2: FARIIDO -->
+    <article class="project-card reveal">
+        <div class="project-image-container">
+            <img
+                src="assets/projects/fariido.jpg"
+                alt="Fariido Online Beauty Website Preview"
+                class="project-img"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="project-info">
+            <h3 class="project-title">Fariido Online Beauty</h3>
+
+            <p class="project-desc">
+                A modern beauty and cosmetics website with an elegant,
+                responsive design focused on products and customer experience.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Responsive</span>
+            </div>
+
+            <div class="project-links">
+                <a
+                    href="https://fariido.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary"
+                >
+                    View Project
+                </a>
+            </div>
+        </div>
+    </article>
+
+
+    
+</div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">My Skills</h2>
+                    <p class="section-subtitle">Technologies and professional qualifications I build upon</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <!-- Category 1: Web Development -->
+                    <div class="skills-category-card reveal">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            </div>
+                            <h3>Web Development</h3>
+                        </div>
+                        <ul class="skills-list">
+                            <li><span class="skill-indicator"></span>HTML</li>
+                            <li><span class="skill-indicator"></span>CSS</li>
+                            <li><span class="skill-indicator"></span>JavaScript</li>
+                            <li><span class="skill-indicator"></span>Responsive Web Design</li>
+                            <li><span class="skill-indicator"></span>UI/UX</li>
+                            <li><span class="skill-indicator"></span>Website Development</li>
+                            <li><span class="skill-indicator"></span>Database Fundamentals</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 2: AI & Technology -->
+                    <div class="skills-category-card reveal">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                            </div>
+                            <h3>AI & Technology</h3>
+                        </div>
+                        <ul class="skills-list">
+                            <li><span class="skill-indicator"></span>Artificial Intelligence</li>
+                            <li><span class="skill-indicator"></span>AI Tools</li>
+                            <li><span class="skill-indicator"></span>AI Chatbot Development</li>
+                            <li><span class="skill-indicator"></span>AI-assisted Development</li>
+                            <li><span class="skill-indicator"></span>Emerging Technologies</li>
+                            <li><span class="skill-indicator"></span>Technology Research</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 3: Communication & Professional Skills -->
+                    <div class="skills-category-card reveal">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            </div>
+                            <h3>Communication & Professional</h3>
+                        </div>
+                        <ul class="skills-list">
+                            <li><span class="skill-indicator"></span>Public Speaking</li>
+                            <li><span class="skill-indicator"></span>Communication</li>
+                            <li><span class="skill-indicator"></span>Leadership</li>
+                            <li><span class="skill-indicator"></span>Presentation</li>
+                            <li><span class="skill-indicator"></span>Problem Solving</li>
+                            <li><span class="skill-indicator"></span>Teamwork</li>
+                            <li><span class="skill-indicator"></span>Creativity</li>
+                            <li><span class="skill-indicator"></span>Project Building</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Let's Build Something Together</h2>
+                    <p class="section-subtitle"> Daryeel ku fidina so dhawow</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <!-- Contact Cards / Info -->
+                    <div class="contact-info-wrapper reveal">
+                        <div class="contact-card-item">
+                            <div class="contact-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <div>
+                                <h4>Email Me</h4>
+                                <a href="mailto:apdallamohamud@gmail.com" class="contact-link">apdallamohamud@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-card-item">
+                            <div class="contact-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <span class="contact-placeholder">252-619993207</span>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Links -->
+                        <div class="social-links-wrapper">
+                            <h4>Connect Online</h4>
+                            <div class="social-buttons">
+                                <a href="#" class="social-btn" aria-label="GitHub Profile">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                </a>
+                                <a href="#" class="social-btn" aria-label="LinkedIn Profile">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                </a>
+                                <a href="#" class="social-btn" aria-label="Facebook Profile">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-container reveal">
+                        <form id="contactForm" action="#" method="POST" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="How can we collaborate?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                Send Message
+                                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                            <div class="form-status" id="formStatus"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p class="copyright">&copy; 2026 Abdullahi Sheikh. All rights reserved.</p>
+            <p class="footer-tagline">Designed with precision &bull; Built for performance</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
