@@ -1,11 +1,12 @@
-/* ==========================================================================
-   Abdullahi Sheikh Portfolio JavaScript
-   ========================================================================== */
+ 
+
 
 document.addEventListener('DOMContentLoaded', () => {
+
     // ----------------------------------------------------------------------
     // 1. Mobile Menu Toggler
     // ----------------------------------------------------------------------
+
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
     const navbar = document.querySelector('.navbar');
@@ -15,8 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.classList.toggle('open');
         navMenu.classList.toggle('open');
         navbar.classList.toggle('menu-open');
-        
-        // Prevent body scrolling when mobile menu is open
+
         if (navMenu.classList.contains('open')) {
             document.body.style.overflow = 'hidden';
         } else {
@@ -24,9 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    menuToggle.addEventListener('click', toggleMenu);
+    if (menuToggle && navMenu && navbar) {
+        menuToggle.addEventListener('click', toggleMenu);
+    }
 
-    // Close menu when clicking nav links
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
             if (navMenu.classList.contains('open')) {
@@ -35,93 +36,178 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+
     // ----------------------------------------------------------------------
-    // 2. Active Link Highlighter on Scroll & Scroll Reveal
+    // 2. Active Link Highlighter & Scroll Reveal
     // ----------------------------------------------------------------------
+
     const sections = document.querySelectorAll('section');
     const reveals = document.querySelectorAll('.reveal');
 
-    // Scroll reveal observer
+    // Scroll Reveal
     const revealCallback = (entries, observer) => {
+
         entries.forEach(entry => {
+
             if (entry.isIntersecting) {
+
                 entry.target.classList.add('active');
-                // Optional: Unobserve after revealing to prevent repeated triggers
+
                 observer.unobserve(entry.target);
             }
+
         });
+
     };
 
-    const revealObserver = new IntersectionObserver(revealCallback, {
-        root: null,
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px' // fires slightly before section enters viewport
+    const revealObserver = new IntersectionObserver(
+        revealCallback,
+        {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        }
+    );
+
+    reveals.forEach(el => {
+        revealObserver.observe(el);
     });
 
-    reveals.forEach(el => revealObserver.observe(el));
 
-    // Nav active link highlighter
+    // Active Navigation
     const highlightNav = () => {
-        let scrollY = window.pageYOffset;
+
+        const scrollY = window.pageYOffset;
 
         sections.forEach(current => {
+
             const sectionHeight = current.offsetHeight;
-            const sectionTop = current.offsetTop - 100; // offset for fixed navbar
+            const sectionTop = current.offsetTop - 100;
             const sectionId = current.getAttribute('id');
 
-            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                document.querySelector(`.nav-link[href*="${sectionId}"]`).classList.add('active');
+            const currentLink = document.querySelector(
+                `.nav-link[href="#${sectionId}"]`
+            );
+
+            if (!currentLink) return;
+
+            if (
+                scrollY > sectionTop &&
+                scrollY <= sectionTop + sectionHeight
+            ) {
+
+                currentLink.classList.add('active');
+
             } else {
-                document.querySelector(`.nav-link[href*="${sectionId}"]`).classList.remove('active');
+
+                currentLink.classList.remove('active');
+
             }
+
         });
+
     };
 
     window.addEventListener('scroll', highlightNav);
 
+    // Run once when page loads
+    highlightNav();
+
+
     // ----------------------------------------------------------------------
-    // 3. Contact Form Submission Handling (Local Placeholder Logic)
+    // 3. Contact Form - Formspree
     // ----------------------------------------------------------------------
+
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Visual processing feedback
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.innerHTML;
-        
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = 'Sending Message...';
-        formStatus.textContent = '';
-        formStatus.className = 'form-status';
+    if (contactForm && formStatus) {
 
-        // Simulate API call transition
-        setTimeout(() => {
-            // Get values
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
+        contactForm.addEventListener('submit', async (event) => {
 
-            if (name && email && message) {
-                formStatus.textContent = 'Thank you! Your message has been sent successfully.';
-                formStatus.className = 'form-status success';
-                contactForm.reset();
-            } else {
-                formStatus.textContent = 'Oops! Please fill out all fields correctly.';
-                formStatus.className = 'form-status error';
+            // IMPORTANT:
+            // Prevent Formspree from opening its own page.
+            event.preventDefault();
+
+            const submitButton = contactForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            const originalButtonText = submitButton.innerHTML;
+
+            // Loading state
+            submitButton.disabled = true;
+            submitButton.innerHTML = 'Sending...';
+
+            formStatus.textContent = '';
+            formStatus.className = 'form-status';
+
+            try {
+
+                // Collect form information
+                const formData = new FormData(contactForm);
+
+                // Send directly to Formspree in the background
+                const response = await fetch(
+                    contactForm.action,
+                    {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    }
+                );
+
+                // If Formspree accepted the message
+                if (response.ok) {
+
+                    formStatus.textContent =
+                        'Thanks! Your message has been sent successfully.';
+
+                    formStatus.className =
+                        'form-status success';
+
+                    // Clear the form
+                    contactForm.reset();
+
+                } else {
+
+                    formStatus.textContent =
+                        'Sorry, your message could not be sent. Please try again.';
+
+                    formStatus.className =
+                        'form-status error';
+
+                }
+
+            } catch (error) {
+
+                console.error('Formspree error:', error);
+
+                formStatus.textContent =
+                    'Something went wrong. Please check your connection and try again.';
+
+                formStatus.className =
+                    'form-status error';
+
             }
 
-            // Restore submit button
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnText;
-            
-            // Clear status text after 5 seconds
+            // Restore button
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalButtonText;
+
+            // Remove notification after 5 seconds
             setTimeout(() => {
+
                 formStatus.textContent = '';
+                formStatus.className = 'form-status';
+
             }, 5000);
 
-        }, 1200);
-    });
+        });
+
+    }
+
 });
+ 
