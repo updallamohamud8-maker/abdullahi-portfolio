@@ -119,95 +119,60 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------------------------
 
     const contactForm = document.getElementById('contactForm');
-    const formStatus = document.getElementById('formStatus');
+const formStatus = document.getElementById('formStatus');
 
-    if (contactForm && formStatus) {
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-        contactForm.addEventListener('submit', async (event) => {
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.innerHTML;
 
-            // IMPORTANT:
-            // Prevent Formspree from opening its own page.
-            event.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending...';
 
-            const submitButton = contactForm.querySelector(
-                'button[type="submit"]'
-            );
+        formStatus.textContent = '';
+        formStatus.className = 'form-status';
 
-            const originalButtonText = submitButton.innerHTML;
+        try {
+            const formData = new FormData(contactForm);
 
-            // Loading state
-            submitButton.disabled = true;
-            submitButton.innerHTML = 'Sending...';
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
 
-            formStatus.textContent = '';
-            formStatus.className = 'form-status';
+            if (response.ok) {
+                formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+                formStatus.className = 'form-status success';
+                contactForm.reset();
+            } else {
+                const data = await response.json();
 
-            try {
-
-                // Collect form information
-                const formData = new FormData(contactForm);
-
-                // Send directly to Formspree in the background
-                const response = await fetch(
-                    contactForm.action,
-                    {
-                        method: 'POST',
-                        body: formData,
-                        headers: {
-                            'Accept': 'application/json'
-                        }
-                    }
-                );
-
-                // If Formspree accepted the message
-                if (response.ok) {
-
-                    formStatus.textContent =
-                        'Thanks! Your message has been sent successfully.';
-
-                    formStatus.className =
-                        'form-status success';
-
-                    // Clear the form
-                    contactForm.reset();
-
+                if (data.errors) {
+                    formStatus.textContent = data.errors
+                        .map(error => error.message)
+                        .join(', ');
                 } else {
-
-                    formStatus.textContent =
-                        'Sorry, your message could not be sent. Please try again.';
-
-                    formStatus.className =
-                        'form-status error';
-
+                    formStatus.textContent = 'Something went wrong. Please try again.';
                 }
 
-            } catch (error) {
-
-                console.error('Formspree error:', error);
-
-                formStatus.textContent =
-                    'Something went wrong. Please check your connection and try again.';
-
-                formStatus.className =
-                    'form-status error';
-
+                formStatus.className = 'form-status error';
             }
+        } catch (error) {
+            formStatus.textContent = 'Unable to send your message. Please try again later.';
+            formStatus.className = 'form-status error';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
 
-            // Restore button
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalButtonText;
-
-            // Remove notification after 5 seconds
             setTimeout(() => {
-
                 formStatus.textContent = '';
                 formStatus.className = 'form-status';
-
             }, 5000);
-
-        });
-
-    }
-
-});
- 
+        }
+    });
+} });
